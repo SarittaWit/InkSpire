@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Great+Vibes&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0; /* Light grey background */
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    width: 800px; /* Overall width of the form container */
+    height: 500px; /* Overall height of the form container */
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Sign In Panel (Left Side - White/Light Grey) */
+.signin-panel {
+    flex: 1.5; /* Takes more space than the right panel */
+    background-color: #f8f8f8; /* Very light grey */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.signin-panel h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+.social-login {
+    margin-bottom: 25px;
+    display: flex;
+    gap: 15px;
+}
+
+.social-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background-color: white;
+    color: #666;
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+    background-color: #7d3ca8; /* Purple hover */
+    color: white;
+    border-color: #7d3ca8;
+}
+
+.or-text {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.signin-form {
+    display: flex;
+    flex-direction: column;
+    width: 70%; /* Adjust width of the form elements */
+    max-width: 300px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    background-color: #f0f0f0; /* Lighter grey for input background */
+    border-radius: 5px;
+    margin-bottom: 15px;
+    padding: 8px 15px;
+    /* Gradient for input background to match the image */
+    background: linear-gradient(to right, #e0e0e0, #f0f0f0);
+}
+
+.input-group i {
+    color: #999;
+    margin-right: 15px;
+    font-size: 16px;
+}
+
+.input-group input {
+    border: none;
+    background: transparent;
+    outline: none;
+    flex-grow: 1;
+    font-size: 14px;
+    padding: 5px 0;
+    color: #333;
+}
+
+.input-group input::placeholder {
+    color: #bbb;
+}
+
+.forgot-password {
+    font-size: 13px;
+    color: #888;
+    text-decoration: none;
+    margin-top: -5px; /* Adjust spacing */
+    margin-bottom: 20px;
+    align-self: flex-end; /* Aligns to the right */
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+    color: #5d3a8d; /* Purple hover for link */
+}
+
+.sign-in-btn {
+    background: linear-gradient(to right, #7d3ca8, #a862d2); /* Purple gradient for sign in */
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sign-in-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Hello Friend Panel (Right Side - Purple) */
+.hello-friend-panel {
+    flex: 1;
+    background: linear-gradient(to top, #7d3ca8, #a862d2); /* Purple gradient */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.hello-friend-panel h1 {
+    font-family: 'Great Vibes', cursive; /* Script font for "Hello, Friend!" */
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+.hello-friend-panel p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    max-width: 250px;
+}
+
+.sign-up-btn {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    padding: 12px 40px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sign-up-btn:hover {
+    background-color: white;
+    color: #7d3ca8;
+}
+
+/* Basic responsiveness (optional) */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column-reverse; /* Reverses order for mobile */
+        width: 90%;
+        height: auto;
+        min-height: 600px;
+    }
+
+    .signin-panel, .hello-friend-panel {
+        padding: 40px 20px;
+    }
+
+    .signin-panel {
+        padding-top: 20px; /* Reduce padding for column layout */
+    }
+
+    .hello-friend-panel {
+        padding-bottom: 20px; /* Reduce padding for column layout */
+    }
+}
+
+@media (max-width: 480px) {
+    .signin-panel h2, .hello-friend-panel h1 {
+        font-size: 28px;
+    }
+
+    .signin-panel h1 {
+        font-size: 40px;
+    }
+
+    .signin-form {
+        width: 90%;
+    }
+}

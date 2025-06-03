@@ -1,29 +1,59 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
+@extends('layouts.app')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-profile-information-form')
+@section('title', 'Profile')
+<head>
+    <link rel="stylesheet" href="{{ asset('css/edit_profile.css') }}">
+</head>
+@section('content')
+    <main class="edit-profile-container">
+        <section class="edit-profile-form-section">
+            <div class="profile-picture-upload">
+                <div class="avatar-large"></div>
+                <button class="edit-profile-avatar-btn">Edit Profil</button>
+            </div>
+            <div class="profile-input-fields">
+                <div class="input-group">
+                    <input type="text" placeholder="(UserName)" value="UserName">
+                </div>
+                <div class="input-group">
+                    <textarea placeholder="(Bio)"></textarea>
                 </div>
             </div>
+            <button class="confirm-btn">Confirmer</button>
+        </section>
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
+        <section class="manage-stories-section">
+            <div class="story-list-header">
                 </div>
-            </div>
-
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
+            <div class="story-list">
+                <div class="story-item">
+                    <span class="story-title">Title</span>
+                    <span class="story-status">(Status)</span>
+                    <div class="story-actions">
+                        <i class="fas fa-pencil-alt"></i>
+                        <i class="fas fa-comment-dots"></i>
+                        <i class="fas fa-trash-alt"></i>
+                    </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</x-app-layout>
+                <div class="story-item">
+                    <span class="story-title">Title</span>
+                    <span class="story-status">(Status)</span>
+                    <div class="story-actions">
+                        <i class="fas fa-pencil-alt"></i>
+                        <i class="fas fa-comment-dots"></i>
+                        <i class="fas fa-trash-alt"></i>
+                    </div>
+                </div>
+                <div class="story-item">
+                    <span class="story-title">Title</span>
+                    <span class="story-status">(Status)</span>
+                    <div class="story-actions">
+                        <i class="fas fa-pencil-alt"></i>
+                        <i class="fas fa-comment-dots"></i>
+                        <i class="fas fa-trash-alt"></i>
+                    </div>
+                </div>
+                </div>
+        </section>
+    </main>
+@endsection

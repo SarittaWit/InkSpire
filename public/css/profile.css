@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('style.css');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: #f5f5f5; /* Light grey background */
+    color: #333;
+}
+
+/* Ensure the navbar styles are available or copy them here */
+/* (Copy navbar, logo, search-bar, navbar-right, create-story-btn, notification-icon, comment-icon, menu-icon styles from style.css) */
+/* ... existing navbar and sidebar styles from style.css ... */
+
+
+/* Profile Page Specific Styles */
+.profile-container {
+    padding: 30px 40px;
+    max-width: 1200px; /* Limit width for better readability */
+    margin: 30px auto;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.user-info-section {
+    display: flex;
+    align-items: flex-start; /* Align avatar and details at the top */
+    padding-bottom: 30px;
+    border-bottom: 1px solid #eee; /* Separator line */
+    margin-bottom: 30px;
+}
+
+.avatar-large {
+    width: 120px;
+    height: 120px;
+    background-color: #e0e0e0; /* Placeholder grey */
+    border-radius: 50%;
+    margin-right: 40px;
+    flex-shrink: 0; /* Prevent it from shrinking */
+}
+
+.user-details {
+    flex-grow: 1; /* Allows it to take available space */
+}
+
+.username-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.profile-username {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+    margin-right: 20px;
+}
+
+.edit-profile-btn {
+    background-color: transparent;
+    border: 1px solid #ccc;
+    color: #666;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.edit-profile-btn:hover {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.stats-row {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #5d3a8d; /* Purple color for numbers */
+    display: block;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #777;
+}
+
+.bio-section {
+    flex-grow: 1; /* Allows it to take available space */
+    margin-left: 50px; /* Space from user details */
+    padding-left: 50px; /* Adjust padding to separate from stats */
+    border-left: 1px solid #eee; /* Vertical separator line */
+    align-self: stretch; /* Make it stretch to fill height */
+}
+
+.bio-section h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.bio-section p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Tabs for My Stories/Saved */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 300px;
+    border-bottom: 2px solid #eee;
+    margin-bottom: 30px;
+}
+
+.tab-item {
+    font-family: "Acme", sans-serif;
+    display: flex;
+    align-items: center;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #888;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.tab-item i {
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.tab-item.active {
+    color: #5d3a8d; /* Purple for active tab */
+}
+
+.tab-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; /* Adjust to sit perfectly on the border */
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #5d3a8d; /* Purple active indicator */
+}
+
+/* Tab Content */
+.tab-content-wrapper {
+    min-height: 400px; /* Ensure content area has a minimum height */
+}
+
+.tab-pane {
+    display: none; /* Hide all tab panes by default */
+}
+
+.tab-pane.active {
+    display: block; /* Show active tab pane */
+}
+
+/* Reusing Card Grid styles from previous CSS */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Adjusted card size for profile */
+    gap: 25px; /* Increased gap */
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    padding: 15px; /* Added padding to cards */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08); /* Subtle shadow for cards */
+}
+
+.card-image {
+    width: 100%;
+    height: 200px; /* Placeholder height, adjust as needed */
+    background-color: #e0e0e0; /* Placeholder grey */
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.card-title {
+    font-size: 15px;
+    color: #555;
+    font-weight: 500;
+    padding-bottom: 5px;
+}
+
+/* Responsive adjustments for profile page */
+@media (max-width: 1024px) {
+    .profile-container {
+        padding: 20px 30px;
+    }
+    .user-info-section {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .avatar-large {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+    .username-row {
+        justify-content: center;
+    }
+    .bio-section {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+        margin-top: 30px;
+    }
+    .stats-row {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-container {
+        margin: 20px 15px;
+        padding: 20px;
+    }
+    .tabs {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .tab-item {
+        justify-content: center;
+        border-bottom: 1px solid #eee;
+        padding: 10px;
+    }
+    .tab-item.active::after {
+        width: 50%; /* Shorter line for active tab on mobile */
+        left: 25%;
+    }
+    .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-username {
+        font-size: 24px;
+    }
+    .edit-profile-btn {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+    .stat-value {
+        font-size: 18px;
+    }
+    .stat-label {
+        font-size: 12px;
+    }
+    .card-image {
+        height: 150px;
+    }
+}

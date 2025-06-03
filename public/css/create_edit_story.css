@@ -1,0 +1,457 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap'); /* Using Poppins as a similar font */
+@import url('style.css');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: #f5f5f5; /* Light grey background */
+    color: #333;
+}
+
+/* Ensure the navbar styles are available or copy them here */
+/* ... existing navbar and sidebar styles from style.css ... */
+
+
+/* Create/Edit Story Page Specific Styles */
+.create-edit-story-container {
+    padding: 30px 40px;
+    max-width: 1000px; /* Adjust width as needed */
+    margin: 30px auto;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.select-group select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: none;
+    background: transparent;
+    color: #333;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.select-group {
+    position: relative;
+    background-color: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.select-group::after {
+    content: "▼";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    pointer-events: none;
+    font-size: 12px;
+}
+
+/* Tabs for Create/Edit - Similar to previous tab styles */
+.tabs {
+    display: flex;
+    border-bottom: 2px solid #eee;
+    margin-bottom: 30px;
+}
+
+.tab-item {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #888;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.tab-item.active {
+    color: #5d3a8d; /* Purple for active tab */
+}
+
+.tab-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #5d3a8d;
+}
+
+/* Tab Content Wrapper */
+.tab-content-wrapper {
+    min-height: 500px; /* Ensure content area has a minimum height */
+    padding: 10px 0;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+/* --- Common Styling for both Create and Edit Tabs --- */
+.story-inputs-section {
+    display: flex;
+    align-items: flex-start; /* Align elements to the top */
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.cover-upload-box {
+    width: 150px;
+    height: 200px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+    cursor: pointer;
+    border: 1px dashed #ccc; /* Dashed border for upload indication */
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.cover-upload-box i {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.cover-upload-box:hover {
+    background-color: #e8e8e8;
+    border-color: #999;
+}
+
+.cover-upload-box.edit-cover {
+    border: none; /* No dashed border for "Edit cover" state */
+    background-color: #e0e0e0; /* Solid background */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Shadow for a more defined card */
+}
+.cover-upload-box.edit-cover span {
+    font-size: 16px;
+    font-weight: 500;
+}
+.cover-upload-box.edit-cover i {
+    display: none; /* Hide plus icon for edit state */
+}
+
+
+.story-details-inputs {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    background-color: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px 15px;
+}
+
+.input-group input,
+.input-group textarea {
+    border: none;
+    background: transparent;
+    outline: none;
+    flex-grow: 1;
+    font-size: 16px;
+    padding: 5px 0;
+    width: 100%;
+    color: #333;
+    resize: vertical;
+    min-height: 40px; /* Min height for text input */
+}
+
+.input-group textarea {
+    min-height: 80px; /* Larger min height for description */
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: #888;
+}
+
+.status-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px; /* Align with input fields */
+}
+
+.status-btn {
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: none;
+    color: white;
+}
+
+.draft-btn {
+    background: linear-gradient(to right, #7d3ca8, #a862d2); /* Purple gradient */
+}
+
+.published-btn {
+    background-color: #ccc; /* Grey for published if not active */
+}
+
+.status-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Create Tab Specific Styling --- */
+.part-creation-section {
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.part-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.part-count {
+    font-size: 14px;
+    color: #777;
+    flex-shrink: 0;
+}
+
+.part-title-input {
+    flex-grow: 1;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 20px; /* Space from count and button */
+    border-bottom: 1px solid #eee; /* Underline for title */
+    padding-bottom: 5px;
+}
+
+.add-part-btn {
+    background: linear-gradient(to right, #7d3ca8, #a862d2);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-part-btn i {
+    font-size: 16px;
+}
+
+.add-part-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.writing-area textarea {
+    width: 100%;
+    min-height: 250px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444;
+    box-sizing: border-box; /* Include padding in width/height */
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.writing-area textarea:focus {
+    border-color: #5d3a8d;
+}
+
+/* --- Edit Tab Specific Styling --- */
+.edit-parts-list-section {
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.story-parts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.story-part-item {
+    display: grid;
+    grid-template-columns: 0.8fr 3fr 1fr 1fr; /* Part N°, Title Part, Status, Actions */
+    align-items: center;
+    padding: 12px 15px;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.story-part-item:hover {
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12); /* Slightly more prominent hover */
+}
+
+.story-part-item .part-number {
+    font-weight: 500;
+    color: #5d3a8d;
+    font-size: 15px;
+}
+
+.story-part-item .part-title {
+    font-weight: 500;
+    color: #333;
+    font-size: 16px;
+}
+
+.story-part-item .part-status {
+    color: #777;
+    font-style: italic;
+    font-size: 14px;
+    text-align: center;
+}
+
+.story-part-item .part-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.story-part-item .part-actions i {
+    font-size: 18px;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.story-part-item .part-actions i:hover {
+    color: #5d3a8d; /* Purple hover */
+}
+
+
+/* Responsive adjustments for Create/Edit Story page */
+@media (max-width: 900px) {
+    .story-inputs-section {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .story-details-inputs {
+        width: 100%;
+        max-width: 400px;
+    }
+    .status-buttons {
+        flex-direction: row; /* Buttons side-by-side on smaller screens */
+        justify-content: center;
+        width: 100%;
+        gap: 10px;
+    }
+    .status-btn {
+        flex-basis: 48%; /* Roughly half width */
+    }
+    .part-header {
+        flex-wrap: wrap; /* Allow wrapping */
+        justify-content: center;
+        gap: 15px;
+    }
+    .part-title-input {
+        flex-basis: 100%; /* Take full width */
+        margin: 0;
+        text-align: center;
+    }
+    .add-part-btn {
+        margin-top: 10px;
+    }
+    .story-part-item {
+        grid-template-columns: 1fr 1fr; /* Adjust columns for smaller width */
+        row-gap: 10px;
+    }
+    .story-part-item .part-status {
+        grid-column: 1 / 2; /* Move status to left */
+        text-align: left;
+    }
+    .story-part-item .part-actions {
+        grid-column: 2 / 3; /* Actions stay right */
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 600px) {
+    .create-edit-story-container {
+        margin: 20px 15px;
+        padding: 20px;
+    }
+    .tabs {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .tab-item {
+        justify-content: center;
+        border-bottom: 1px solid #eee;
+        padding: 10px;
+    }
+    .tab-item.active::after {
+        width: 50%;
+        left: 25%;
+    }
+    .story-inputs-section {
+        gap: 20px;
+    }
+    .cover-upload-box {
+        width: 120px;
+        height: 160px;
+    }
+    .cover-upload-box i {
+        font-size: 30px;
+    }
+    .cover-upload-box span {
+        font-size: 12px;
+    }
+    .input-group input,
+    .input-group textarea {
+        font-size: 14px;
+    }
+    .part-title-input {
+        font-size: 18px;
+    }
+    .add-part-btn {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+    .writing-area textarea {
+        min-height: 180px;
+    }
+    .story-part-item .part-number,
+    .story-part-item .part-title,
+    .story-part-item .part-status {
+        font-size: 14px;
+    }
+    .story-part-item .part-actions i {
+        font-size: 16px;
+    }
+}
