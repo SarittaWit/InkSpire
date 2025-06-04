@@ -180,10 +180,10 @@ body {
     display: flex;
     justify-content: space-around; /* Distribute items */
     padding: 20px 0;
-    background-color: #f0f0f0; /* Lighter background for meta data */
+    background-color: #f8f8f8; /* Lighter background for meta data */
     border-radius: 8px;
     margin-top: 30px; /* Space from description card */
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    /* box-shadow: 0 1px 3px rgba(0,0,0,0.05); */
     flex-wrap: wrap; /* Allow wrapping on smaller screens */
 }
 

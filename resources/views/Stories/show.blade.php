@@ -44,19 +44,19 @@
                     <div class="story-description-card">
                         <h3>(Description)</h3>
                         <div class="story-meta-data">
-                        <div class="meta-item">
-                            <span class="meta-label">Date publication</span>
-                            <span class="meta-value">YYYY-MM-DD</span>
+                            <div class="meta-item">
+                                <span class="meta-label">Date publication</span>
+                                <span class="meta-value">YYYY-MM-DD</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Date Fin</span>
+                                <span class="meta-value">YYYY-MM-DD</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Author</span>
+                                <span class="meta-value">UserName</span>
+                            </div>
                         </div>
-                        <div class="meta-item">
-                            <span class="meta-label">Date Fin</span>
-                            <span class="meta-value">YYYY-MM-DD</span>
-                        </div>
-                        <div class="meta-item">
-                            <span class="meta-label">Author</span>
-                            <span class="meta-value">UserName</span>
-                        </div>
-                    </div>
                     </div>
                 </div>
 
