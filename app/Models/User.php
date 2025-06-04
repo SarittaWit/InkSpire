@@ -21,6 +21,9 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'username',
+        'bio',
+        'story_count',
     ];
 
     /**
@@ -44,5 +47,29 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+    public function stories()
+    {
+        return $this->hasMany(Story::class);
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    public function favourites()
+    {
+        return $this->belongsToMany(Story::class, 'favourites');
+    }
+
+    public function evaluations()
+    {
+        return $this->belongsToMany(Story::class, 'evaluations')->withPivot('evaluated_at');
+    }
+
+    public function reports()
+    {
+        return $this->hasMany(Report::class);
     }
 }
