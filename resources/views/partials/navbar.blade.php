@@ -9,11 +9,9 @@
             </div>
         </div>
         <div class="navbar-right">
-            <a href="{{url('stories')}}">
-                <button class="create-story-btn">
+                <button class="create-story-btn" onclick="window.location.href='{{ route('stories.create') }}'">
                     <i class="fas fa-plus"></i> create new Story
                 </button>
-             </a>
             <i class="fas fa-bell notification-icon"></i>
             <i class="fas fa-bars menu-icon" id="menuIcon"></i>
         </div>

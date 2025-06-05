@@ -16,14 +16,16 @@ class ProfileController extends Controller
         // نفترض عندو علاقات مع القصص
         $stories = $user->stories ?? [];
         $favorites = $user->favorites ?? [];
-
-        return view('profile.index', compact('user', 'stories', 'favorites'));
+        $publicStories = auth()->user()->stories()->where('status', 'public')->get();
+        return view('profile.index', compact('user', 'stories', 'favorites', 'publicStories'));
     }
 
     public function edit()
     {
         $stories = Auth::user()->stories; // Assuming User has relation 'stories'
-        return view('profile.edit', compact('stories'));
+        $allStories = auth()->user()->stories;
+
+        return view('profile.edit', compact('stories','allStories'));
     }
 
     public function update(Request $request)

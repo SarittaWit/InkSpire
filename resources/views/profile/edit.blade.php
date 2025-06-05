@@ -46,7 +46,7 @@
                 <h3>Your Stories</h3>
             </div>
             <div class="story-list">
-                @forelse ($stories as $story)
+                @forelse ($allStories as $story)
                     <div class="story-item">
                         <span class="story-title">{{ $story->title }}</span>
                         <span class="story-status">({{ ucfirst($story->status) }})</span>

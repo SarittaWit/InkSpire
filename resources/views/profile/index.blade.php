@@ -17,7 +17,7 @@
                 </div>
                 <div class="stats-row">
                     <div class="stat-item">
-                        <span class="stat-value">{{ count($stories) }}</span>
+                        <span class="stat-value">{{ count($publicStories) }}</span>
                         <span class="stat-label">Stories</span>
                     </div>
                 </div>
@@ -43,64 +43,30 @@
             <div class="tab-content-wrapper">
                 <div id="my-stories" class="tab-pane active">
                     <div class="card-grid">
-                        <div class="card">
-                            <div class="card-image"></div>
-                            <p class="card-title">Title</p>
-                        </div>
-                        <div class="card">
-                            <div class="card-image"></div>
-                            <p class="card-title">Title</p>
-                        </div>
-                        <div class="card">
-                            <div class="card-image"></div>
-                            <p class="card-title">Title</p>
-                        </div>
-                        <div class="card">
-                            <div class="card-image"></div>
-                            <p class="card-title">Title</p>
-                        </div>
-                        <div class="card">
-                            <div class="card-image"></div>
-                            <p class="card-title">Title</p>
-                        </div>
-                        <div class="card">
-                            <div class="card-image"></div>
-                            <p class="card-title">Title</p>
-                        </div>
-                        <div class="card">
-                            <div class="card-image"></div>
-                            <p class="card-title">Title</p>
-                        </div>
-                        <div class="card">
-                            <div class="card-image"></div>
-                            <p class="card-title">Title</p>
-                        </div>
+                        @forelse($publicStories as $story)
+                            <div class="card">
+                                <div class="card-image" style="background-image: url('{{ $story->cover ? asset('storage/' . $story->cover) : asset('images/default-cover.jpg') }}')"></div>
+                                <p class="card-title">{{ $story->title }}</p>
+                            </div>
+                        @empty
+                            <p style="padding: 1rem;">No stories found.</p>
+                        @endforelse
                     </div>
                 </div>
 
                 <div id="saved" class="tab-pane">
                     <div class="card-grid">
-                        <div class="card">
-                            <div class="card-image"></div>
-                            <p class="card-title">Saved Item 1</p>
-                        </div>
-                        <div class="card">
-                            <div class="card-image"></div>
-                            <p class="card-title">Saved Item 2</p>
-                        </div>
-                        <div class="card">
-                            <div class="card-image"></div>
-                            <p class="card-title">Saved Item 3</p>
-                        </div>
-                        <div class="card">
-                            <div class="card-image"></div>
-                            <p class="card-title">Saved Item 4</p>
-                        </div>
-                        <div class="card">
-                            <div class="card-image"></div>
-                            <p class="card-title">Saved Item 5</p>
-                        </div>
-                        </div>
+                        @forelse($favorites as $fav)
+                            <a href="{{ route('stories.show', $story->id) }}" style="text-decoration: none">
+                                <div class="card">
+                                    <div class="card-image" style="background-image: url('{{ $story->cover ? asset('storage/' . $story->cover) : asset('images/default-cover.jpg') }}')"></div>
+                                    <p class="card-title">{{ $story->title }}</p>
+                                </div>
+                            </a>
+                        @empty
+                            <p style="padding: 1rem;">No saved stories.</p>
+                        @endforelse
+                    </div>
                 </div>
             </div>
         </section>

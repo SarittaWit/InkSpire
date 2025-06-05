@@ -37,29 +37,35 @@ class StoryController extends Controller
     public function create()
     {
         $categories = Category::all();
-        return view('stories.create', compact('categories'));
+        return view('Stories.create', compact('categories'));
     }
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string',
             'description' => 'required|string',
             'content' => 'required|string',
             'category_id' => 'required|exists:categories,id',
+            'status' => 'required|in:draft,published',
+            'cover' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
+        $coverPath = null;
+        if ($request->hasFile('cover')) {
+            $coverPath = $request->file('cover')->store('covers', 'public');
+        }
 
-        Story::create([
-            'title' => $request->title,
-            'description' => $request->description,
-            'content' => $request->content,
-            'user_id' => Auth::id(),
-            'category_id' => $request->category_id,
-            'status' => 'drafts',
-            'published_at' => now(),
-        ]);
+        $story = new Story();
+        $story->user_id = Auth::id(); // Authenticated user
+        $story->title = $validated['title'];
+        $story->description = $validated['description'];
+        $story->category_id = $request->category_id;
+        $story->status = $request->status === 'published' ? 'public' : 'drafts';
+        $story->content = $validated['content'];
+        $story->cover = $coverPath;
+        $story->save();
 
-        return redirect()->route('stories.index')->with('success', 'Story created successfully!');
+        return redirect()->route('home')->with('success', 'Story created successfully!');
     }
 
     public function edit($id)

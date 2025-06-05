@@ -9,12 +9,12 @@
                 <h2>Your Reading</h2>
                 <div class="card-grid">
                     @forelse ($favoriteStories as $story)
-                        <div class="card">
-                            <a href="{{ route('stories.show', $story->id) }}">
-                                <div class="card-image" style="background-image: url('{{ $story->cover_image ?? 'default.jpg' }}')"></div>
-                                <p class="card-title">{{ $story->title }}</p>
-                            </a>
-                        </div>
+                        <a href="{{ route('stories.show', $story->id) }}">
+                            <div class="card">
+                                    <div class="card-image" style="background-image: url('{{ $story->cover_image ?? 'default.jpg' }}')"></div>
+                                    <p class="card-title">{{ $story->title }}</p>
+                            </div>
+                        </a>
                     @empty
                         <p style="font-family: 'Italianno', cursive;">your favorties list is empty🙄</p>
                     @endforelse
@@ -24,34 +24,19 @@
                 <h2>Latest Stories</h2>
                 <div class="card-grid">
                     @forelse ($stories as $story)
-                        <div class="card">
-                            <a href="{{ route('stories.show', $story->id) }}">
-                                <div class="card-image" style="background-image: url('{{ $story->cover_image ?? 'default.jpg' }}')"></div>
-                                <p class="card-title">{{ $story->title }}</p>
-                                <p class="card-meta">{{ $story->author->name }} - {{ $story->category->name }}</p>
-                            </a>
-                        </div>
+                        <a href="{{ route('stories.show', $story->id) }}" style="text-decoration: none">
+                            <div class="card">
+                                    <div class="card-image" style="background-image: url('{{ $story->cover ? asset('storage/' . $story->cover) : asset('images/default-cover.jpg') }}')"></div>
+                                    <p class="card-title">{{ $story->title }}</p>
+                            </div>
+                        </a>
                     @empty
                         <p style="font-family: 'Italianno', cursive;">No stories found.</p>
                     @endforelse
                 </div>
             </section>
-
+        </section>
         <aside class="sidebar">
-            <section class="trending-stories">
-                <h3>Trending Stories</h3>
-                <div class="trending-grid">
-                    @foreach ($stories->sortByDesc('evaluations_count')->take(3) as $story)
-                        <div class="trending-item">
-                            <a href="{{ route('stories.show', $story->id) }}">
-                                <div class="card-image" style="background-image: url('{{ $story->cover_image ?? 'default.jpg' }}')"></div>
-                                <p class="card-title">{{ $story->title }}</p>
-                                <p class="card-meta">{{ $story->author->name }} - {{ $story->category->name }}</p>
-                            </a>
-                        </div>
-                    @endforeach
-                </div>
-            </section>
             <section class="suggestions-for-you">
                 <h3>Suggestions for you</h3>
                 @forelse ($recentUsers as $user)
