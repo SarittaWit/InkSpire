@@ -36,6 +36,7 @@ class Story extends Model
         return $this->belongsToMany(User::class, 'favourites');
     }
 
+
     public function evaluations()
     {
         return $this->belongsToMany(User::class, 'evaluations')->withPivot('evaluated_at');

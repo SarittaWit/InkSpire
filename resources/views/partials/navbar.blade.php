@@ -9,7 +9,7 @@
             </div>
         </div>
         <div class="navbar-right">
-            <a href="{{url('/story/create')}}">
+            <a href="{{url('stories')}}">
                 <button class="create-story-btn">
                     <i class="fas fa-plus"></i> create new Story
                 </button>
@@ -24,8 +24,11 @@
             <i class="fas fa-times close-btn" id="closeBtn"></i>
         </div>
         <div class="profile">
-            <div class="avatar"></div>
-            <p class="username">UserName</p>
+            @php
+                $user = auth()->user();
+            @endphp
+            <div class="avatar" style="background-image: url('{{ $user?->avatar ? asset('storage/avatars/' . $user->avatar) : asset('images/default-avatar.jpg') }}')"></div>
+            <p class="username" style="font-family: 'Playfair Display', serif;">{{$user->username }}</p>
         </div>
         <ul class="menu-items">
             <a href="{{url('/')}}"><li><i class="fas fa-home"></i> Home</li></a>

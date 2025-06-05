@@ -23,6 +23,7 @@
     @yield('profilscripts')
     @yield('Storyscripts')
     @yield('StoryIndexscripts')
+    @yield('editProfilscripts')
 
 
 </body>

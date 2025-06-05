@@ -24,6 +24,7 @@ class User extends Authenticatable
         'username',
         'bio',
         'story_count',
+        'avatar',
     ];
 
     /**
@@ -58,9 +59,9 @@ class User extends Authenticatable
         return $this->hasMany(Comment::class);
     }
 
-    public function favourites()
+    public function favorites()
     {
-        return $this->belongsToMany(Story::class, 'favourites');
+        return $this->belongsToMany(Story::class, 'favourites', 'user_id', 'story_id');
     }
 
     public function evaluations()

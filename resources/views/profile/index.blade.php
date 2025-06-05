@@ -8,22 +8,25 @@
 @section('content')
     <main class="profile-container">
         <section class="user-info-section">
-            <div class="avatar-large"></div>
+            <div class="avatar-large" style="background-image: url('{{ $user->avatar ? asset('storage/avatars/' . $user->avatar) : asset('images/default-avatar.jpg') }}')"></div>
+
             <div class="user-details">
                 <div class="username-row">
-                    <h2 class="profile-username">UserName</h2>
+                    <h2 class="profile-username">{{ $user->username }}</h2>
                     <button class="edit-profile-btn" style="{{'width: 100px;'}}"><a href="{{url('/profile/edit')}}" style="text-decoration: none">Edit profile</a></button>
                 </div>
                 <div class="stats-row">
                     <div class="stat-item">
-                        <span class="stat-value">###</span>
+                        <span class="stat-value">{{ count($stories) }}</span>
                         <span class="stat-label">Stories</span>
                     </div>
                 </div>
             </div>
             <div class="bio-section">
                 <h3>Bio</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <pre>
+                    <p>{{ $user->bio ?? 'No bio available.' }}</p>
+                </pre>
                 </div>
         </section>
 

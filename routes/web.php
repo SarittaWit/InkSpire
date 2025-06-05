@@ -2,32 +2,44 @@
 
 // use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\StoryController;
+use App\Http\Controllers\EvaluationController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AuthController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+
+// Route::get('/', function () {
+//     return view('welcome');
+// });
 Route::get('/profile', function () {
     return view('profile.index');
 });
-Route::get('/profile/edit', function () {
-    return view('profile.edit');
-});
-
-Route::get('/story/create', function () {
-    return view('Stories.create');
-});
-
-Route::get('/stories', function () {
-    return view('Stories.show');
-});
-// Route::get('/dashboard', function () {
-//     return view('dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
-
-// Route::middleware('auth')->group(function () {
-//     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-//     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-//     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+// Route::get('/profile/edit', function () {
+//     return view('profile.edit');
 // });
 
-// require __DIR__.'/auth.php';
+// Route::get('/story/create', function () {
+//     return view('Stories.create');
+// });
+
+// Route::get('/stories', function () {
+//     return view('Stories.show');
+// });
+
+
+Route::get('/', [StoryController::class, 'index'])->name('home');
+
+Route::resource('stories', StoryController::class)->except(['index']);
+
+Route::get('/trending', [EvaluationController::class, 'index'])->name('stories.trending');
+Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+Route::put('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('Auth.login');
+Route::post('/login', [AuthController::class, 'login']);
+
+Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('Auth.register');
+Route::post('/register', [AuthController::class, 'register']);
+
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

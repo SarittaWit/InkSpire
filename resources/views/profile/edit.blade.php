@@ -1,59 +1,86 @@
 @extends('layouts.app')
 
 @section('title', 'Profile')
+
 <head>
     <link rel="stylesheet" href="{{ asset('css/edit_profile.css') }}">
+    <!-- Cropper CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" />
+
+    <!-- Cropper JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
 </head>
+
 @section('content')
     <main class="edit-profile-container">
-        <section class="edit-profile-form-section">
+        <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data" class="edit-profile-form-section">
+            @csrf
+            @method('PUT')
+
             <div class="profile-picture-upload">
-                <div class="avatar-large"></div>
-                <button class="edit-profile-avatar-btn">Edit Profil</button>
+                <div class="avatar-large" style="background-image: url('{{ Auth::user()->avatar ? asset('storage/avatars/' . Auth::user()->avatar) : asset('images/default-avatar.jpg') }}')">
+                </div>
+                <label class="edit-profile-avatar-btn">
+                    Edit Profile Picture
+                    <input type="file" name="avatar" accept="image/*" style="display: none;">
+                </label>
             </div>
+
             <div class="profile-input-fields">
                 <div class="input-group">
-                    <input type="text" placeholder="(UserName)" value="UserName">
+                    <input type="text" name="username" placeholder="UserName" value="{{ old('username', Auth::user()->username) }}">
                 </div>
                 <div class="input-group">
-                    <textarea placeholder="(Bio)"></textarea>
+                    <pre>
+                        <textarea name="bio" placeholder="Bio">{{ old('bio', Auth::user()->bio) }}</textarea>
+                    </pre>
                 </div>
             </div>
-            <button class="confirm-btn">Confirmer</button>
-        </section>
+
+            <button type="submit" class="confirm-btn">Confirmer</button>
+        </form>
 
         <section class="manage-stories-section">
             <div class="story-list-header">
-                </div>
+                <h3>Your Stories</h3>
+            </div>
             <div class="story-list">
-                <div class="story-item">
-                    <span class="story-title">Title</span>
-                    <span class="story-status">(Status)</span>
-                    <div class="story-actions">
-                        <i class="fas fa-pencil-alt"></i>
-                        <i class="fas fa-comment-dots"></i>
-                        <i class="fas fa-trash-alt"></i>
+                @forelse ($stories as $story)
+                    <div class="story-item">
+                        <span class="story-title">{{ $story->title }}</span>
+                        <span class="story-status">({{ ucfirst($story->status) }})</span>
+                        <div class="story-actions">
+                            <i class="fas fa-pencil-alt" data-id="{{ $story->id }}"></i>
+                            <i class="fas fa-comment-dots"></i>
+                            <i class="fas fa-trash-alt" data-id="{{ $story->id }}"></i>
+                        </div>
                     </div>
-                </div>
-                <div class="story-item">
-                    <span class="story-title">Title</span>
-                    <span class="story-status">(Status)</span>
-                    <div class="story-actions">
-                        <i class="fas fa-pencil-alt"></i>
-                        <i class="fas fa-comment-dots"></i>
-                        <i class="fas fa-trash-alt"></i>
-                    </div>
-                </div>
-                <div class="story-item">
-                    <span class="story-title">Title</span>
-                    <span class="story-status">(Status)</span>
-                    <div class="story-actions">
-                        <i class="fas fa-pencil-alt"></i>
-                        <i class="fas fa-comment-dots"></i>
-                        <i class="fas fa-trash-alt"></i>
-                    </div>
-                </div>
-                </div>
+                @empty
+                    <p>You have not written any stories yet.</p>
+                @endforelse
+            </div>
         </section>
     </main>
 @endsection
+    @section('editProfilscripts')
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const avatarInput = document.querySelector('input[name="avatar"]');
+                const avatarPreview = document.querySelector('.avatar-large');
+
+                if (avatarInput && avatarPreview) {
+                    avatarInput.addEventListener('change', function (e) {
+                        const file = e.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = function (event) {
+                                avatarPreview.style.backgroundImage = `url(${event.target.result})`;
+                            };
+                            reader.readAsDataURL(file);
+                        }
+                    });
+                }
+            });
+        </script>
+

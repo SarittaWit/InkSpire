@@ -1,0 +1,100 @@
+<?php
+
+// app/Http/Controllers/StoryController.php
+
+namespace App\Http\Controllers;
+
+use App\Models\Story;
+use App\Models\Category;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+
+class StoryController extends Controller
+{
+    public function index()
+    {
+        $stories = Story::with(['author', 'category'])
+                ->withCount('evaluations')
+                ->latest()
+                ->get();
+
+        $favoriteStories = Auth::check()
+            ? Auth::user()->favorites()->with(['author', 'category'])->get()
+            : collect();
+
+        $recentUsers = User::latest()->take(3)->get();
+
+        return view('welcome', compact('stories', 'favoriteStories', 'recentUsers'));
+    }
+
+    public function show($id)
+    {
+        $story = Story::with('author', 'category', 'comments.user')->findOrFail($id);
+        return view('stories.show', compact('story'));
+    }
+
+    public function create()
+    {
+        $categories = Category::all();
+        return view('stories.create', compact('categories'));
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|string',
+            'description' => 'required|string',
+            'content' => 'required|string',
+            'category_id' => 'required|exists:categories,id',
+        ]);
+
+        Story::create([
+            'title' => $request->title,
+            'description' => $request->description,
+            'content' => $request->content,
+            'user_id' => Auth::id(),
+            'category_id' => $request->category_id,
+            'status' => 'drafts',
+            'published_at' => now(),
+        ]);
+
+        return redirect()->route('stories.index')->with('success', 'Story created successfully!');
+    }
+
+    public function edit($id)
+    {
+        $story = Story::findOrFail($id);
+        $categories = Category::all();
+        return view('stories.edit', compact('story', 'categories'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $story = Story::findOrFail($id);
+
+        $request->validate([
+            'title' => 'required|string',
+            'description' => 'required|string',
+            'content' => 'required|string',
+            'category_id' => 'required|exists:categories,id',
+        ]);
+
+        $story->update([
+            'title' => $request->title,
+            'description' => $request->description,
+            'content' => $request->content,
+            'category_id' => $request->category_id,
+            'status' => $request->status ?? 'drafts',
+        ]);
+
+        return back()->with('success', 'Story updated!');
+    }
+
+    public function destroy($id)
+    {
+        $story = Story::findOrFail($id);
+        $story->delete();
+        return redirect()->route('stories.index')->with('success', 'Story deleted!');
+    }
+}
