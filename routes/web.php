@@ -6,6 +6,7 @@ use App\Http\Controllers\StoryController;
 use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HomeController;
 
 
 // Route::get('/', function () {
@@ -27,7 +28,9 @@ Route::get('/profile', function () {
 // });
 
 
-Route::get('/', [StoryController::class, 'index'])->name('home');
+// Route::get('/', [StoryController::class, 'index'])->name('home');
+Route::get('/', [HomeController::class, 'index']);
+
 
 Route::resource('stories', StoryController::class)->except(['index']);
 
