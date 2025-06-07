@@ -120,6 +120,13 @@ body {
     cursor: pointer;
     border: 1px dashed #ccc; /* Dashed border for upload indication */
     transition: background-color 0.2s, border-color 0.2s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    grid-row: 1 / span 2; /* Span two rows */
+    margin-bottom: 10px;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+
 }
 
 .cover-upload-box i {

@@ -28,10 +28,13 @@
                         </label>
                         <input type="file" name="cover" id="cover" accept="image/*" style="display: none;">
                         @if ($story->cover)
-                            <img id="coverPreview" src="{{ asset('storage/covers/' . $story->cover) }}" alt="Cover Preview" style="display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; border-radius: 10px;" />
+                            <img id="coverPreview" src="https://via.placeholder.com/300" alt="Cover Preview"
+                                style="display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; border-radius: 10px;" />
                         @else
-                            <img id="coverPreview" src="#" alt="Cover Preview" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; border-radius: 10px;" />
+                            <img id="coverPreview" src="#" alt="Cover Preview"
+                                style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; border-radius: 10px;" />
                         @endif
+
                     </div>
 
                     {{-- Title & Description --}}
@@ -71,6 +74,7 @@
                     </div>
                 </section>
             </form>
+
         </div>
     </div>
 </main>

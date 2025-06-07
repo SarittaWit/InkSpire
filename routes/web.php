@@ -7,6 +7,7 @@ use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\CommentController;
 
 
 // Route::get('/', function () {
@@ -36,11 +37,13 @@ Route::resource('stories', StoryController::class)->except(['index']);
 Route::get('/stories/{id}/edit', [StoryController::class, 'edit'])->name('stories.edit');
 Route::delete('/stories/{id}', [StoryController::class, 'destroy'])->name('stories.destroy');
 
-Route::get('/stories/{id}/comments', [StoryController::class, 'comments']);
+Route::get('/stories/{id}/comments', [CommentController::class, 'getStoryComments']);
 Route::get('/stories/{id}', [StoryController::class, 'show'])->name('stories.show');
 Route::post('/stories/{story}/favourite', [StoryController::class, 'favourite'])
     ->middleware('auth')
     ->name('stories.favourite');
+Route::post('/stories/{story}/comments', [CommentController::class, 'store'])->name('comments.store')->middleware('auth');
+Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
 
 Route::get('/trending', [EvaluationController::class, 'index'])->name('stories.trending');
 Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');

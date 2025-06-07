@@ -151,7 +151,7 @@
                                     data.forEach(comment => {
                                         const div = document.createElement('div');
                                         div.classList.add('comment-item');
-                                        div.innerHTML = `<strong>${comment.user}:</strong> ${comment.body}`;
+                                        div.innerHTML = `<strong>${comment.user}:</strong> ${comment.content}`;
                                         commentsList.appendChild(div);
                                     });
                                 }
