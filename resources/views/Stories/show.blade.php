@@ -84,9 +84,9 @@
                     <div class="suggestions-grid">
                         @foreach($suggestedStories as $suggested)
                             <div class="card">
-                                <a href="{{ route('stories.show', $suggested->id) }}">
+                                <a href="{{ route('stories.show', $suggested->id) }}" style="text-decoration: none">
                                     <div class="card-image"
-                                         style="background-image: url('{{ $suggested->cover ? asset('storage/covers/' . $suggested->cover) : asset('images/default-cover.jpg') }}')">
+                                         style="background-image: url('{{ $suggested->cover ? asset('storage/' . $suggested->cover) : asset('images/default-cover.jpg') }}')">
                                     </div>
                                     <p class="card-title">{{ $suggested->title }}</p>
                                 </a>
@@ -149,53 +149,53 @@
             // التبويبات
             const tabItems = document.querySelectorAll('.tabs .tab-item');
             const tabPanes = document.querySelectorAll('.tab-content-wrapper .tab-pane');
-        
+
             tabItems.forEach(item => {
                 item.addEventListener('click', () => {
                     tabItems.forEach(t => t.classList.remove('active'));
                     tabPanes.forEach(p => p.classList.remove('active'));
-                
+
                     item.classList.add('active');
-                
+
                     const targetTabId = item.getAttribute('data-tab');
                     const targetPane = document.getElementById(targetTabId);
-                
+
                     if (targetPane) {
                         targetPane.classList.add('active');
                     }
                 });
             });
-        
+
             // مودال القصة
             const coverImage = document.querySelector('.story-cover-image');
             const modal = document.getElementById('storyContentModal');
             const modalTitle = document.getElementById('modalTitle');
             const modalContent = document.getElementById('modalContent');
             const modalCloseBtn = modal.querySelector('.modal-close');
-        
+
             coverImage.addEventListener('click', () => {
                 modalTitle.textContent = @json($story->title);
                 modalContent.innerHTML = @json($story->content);
                 modal.style.display = 'flex';
                 document.body.style.overflow = 'hidden';
             });
-        
+
             modalCloseBtn.addEventListener('click', () => {
                 modal.style.display = 'none';
                 document.body.style.overflow = 'auto';
             });
-        
+
             modal.addEventListener('click', (e) => {
                 if (e.target === modal) {
                     modal.style.display = 'none';
                     document.body.style.overflow = 'auto';
                 }
             });
-        
+
             // حفظ/إلغاء حفظ القصة
             const favouriteBox = document.getElementById('favouriteBox');
             const favouriteCount = document.getElementById('favouriteCount');
-        
+
             favouriteBox.addEventListener('click', () => {
                 fetch("{{ route('stories.favourite', $story->id) }}", {
                     method: 'POST',
@@ -216,22 +216,22 @@
                 })
                 .catch(() => alert('Failed to update favourite'));
             });
-        
+
             // مودال التعليقات
             const commentsModal = document.getElementById('commentsModal');
             const commentIconBox = document.querySelector('.stat-box i.fa-comment-dots').parentElement;
             const closeCommentsBtn = commentsModal.querySelector('.modal-close');
-        
+
             commentIconBox.addEventListener('click', () => {
                 commentsModal.style.display = 'flex';
                 document.body.style.overflow = 'hidden';
             });
-        
+
             closeCommentsBtn.addEventListener('click', () => {
                 commentsModal.style.display = 'none';
                 document.body.style.overflow = 'auto';
             });
-        
+
             commentsModal.addEventListener('click', (e) => {
                 if (e.target === commentsModal) {
                     commentsModal.style.display = 'none';

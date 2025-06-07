@@ -44,14 +44,17 @@
                 <h3>Suggestions for you</h3>
                 @forelse ($recentUsers as $user)
                     <div class="suggestion-item">
-                        <a href="{{ route('profile.show', $user->id) }}">
-                        <div class="user-avatar"
-                            style="background-image: url('{{ $user?->avatar ? asset('storage/avatars/' . $user->avatar) : asset('images/default-avatar.jpg') }}')">
-                        </div>
-                        <div class="user-info">
-                            <p class="username" style="font-family: 'Italianno', cursive;">{{ '@' . $user->username }}</p>
-                        </div>
-                    </a>
+                        <a href="{{ route('profile.show', $user->id) }}" style="display: flex; align-items: center; text-decoration: none;">
+                            <div class="user-avatar"
+                                style="width: 40px; height: 40px; border-radius: 50%; background-size: cover; background-position: center;
+                                       background-image: url('{{ $user?->avatar ? asset('storage/avatars/' . $user->avatar) : asset('images/default-avatar.jpg') }}')">
+                            </div>
+                            <div class="user-info" style="margin-left: 10px;margin-bottom:17px">
+                                <p class="username" style="font-family: 'Italianno', cursive; margin: 0; color: #000;">
+                                    {{ '@' . $user->username }}
+                                </p>
+                            </div>
+                        </a>
                     </div>
                 @empty
                     <p>No suggestions available.</p>
