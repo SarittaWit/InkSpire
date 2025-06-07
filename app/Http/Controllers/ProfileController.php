@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use App\Models\User;
 
 class ProfileController extends Controller
 {
@@ -18,6 +19,17 @@ class ProfileController extends Controller
         $favorites = $user->favorites ?? [];
         $publicStories = auth()->user()->stories()->where('status', 'public')->get();
         return view('profile.index', compact('user', 'stories', 'favorites', 'publicStories'));
+    }
+    public function show($id)
+    {
+        $user = \App\Models\User::findOrFail($id);
+
+        $publicStories = $user->stories()
+            ->where('status', 'public')
+            ->latest()
+            ->get();
+        
+        return view('profile.show', compact('user', 'publicStories'));
     }
 
     public function edit()
