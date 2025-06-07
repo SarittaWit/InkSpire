@@ -63,6 +63,17 @@
                 @endforelse
             </div>
         </section>
+        <!-- Modal ديال التعليقات -->
+        <div id="commentsModal" class="comments-modal-overlay" style="display: none;">
+            <div class="comments-modal-content">
+                <span class="close-comments-modal">&times;</span>
+                <h3>Comments</h3>
+                <div id="commentsList">
+                    <p>Loading comments...</p>
+                </div>
+            </div>
+        </div>
+
     </main>
 @endsection
     @section('editProfilscripts')
@@ -90,7 +101,7 @@
                 document.querySelectorAll('.fa-trash-alt').forEach(icon => {
                     icon.addEventListener('click', function () {
                         const storyId = this.getAttribute('data-id');
-                        if (confirm('هل أنت متأكد أنك تريد حذف هذه القصة؟')) {
+                        if (confirm('Are you sure you want to delete this story?')) {
                             const form = document.createElement('form');
                             form.method = 'POST';
                             form.action = "{{ url('/stories') }}/" + storyId;
@@ -112,6 +123,52 @@
                             form.submit();
                         }
                     });
+                });
+            });
+
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const commentIcons = document.querySelectorAll('.fa-comment-dots');
+                const commentsModal = document.getElementById('commentsModal');
+                const commentsList = document.getElementById('commentsList');
+                const closeModalBtn = document.querySelector('.close-comments-modal');
+
+                commentIcons.forEach(icon => {
+                    icon.addEventListener('click', function () {
+                        const storyId = this.closest('.story-item').querySelector('.fa-trash-alt').getAttribute('data-id');
+
+                        // عرض المودال
+                        commentsModal.style.display = 'flex';
+
+                        // جلب التعليقات عبر AJAX
+                        fetch(`/stories/${storyId}/comments`)
+                            .then(response => response.json())
+                            .then(data => {
+                                commentsList.innerHTML = '';
+                                if (data.length === 0) {
+                                    commentsList.innerHTML = '<p>No comments yet.</p>';
+                                } else {
+                                    data.forEach(comment => {
+                                        const div = document.createElement('div');
+                                        div.classList.add('comment-item');
+                                        div.innerHTML = `<strong>${comment.user}:</strong> ${comment.body}`;
+                                        commentsList.appendChild(div);
+                                    });
+                                }
+                            });
+                    });
+                });
+
+                // إغلاق المودال
+                closeModalBtn.addEventListener('click', () => {
+                    commentsModal.style.display = 'none';
+                });
+
+                // إغلاق عند الضغط خارج المحتوى
+                window.addEventListener('click', function (e) {
+                    if (e.target === commentsModal) {
+                        commentsModal.style.display = 'none';
+                    }
                 });
             });
         </script>
