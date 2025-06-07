@@ -51,7 +51,9 @@
                         <span class="story-title">{{ $story->title }}</span>
                         <span class="story-status">({{ ucfirst($story->status) }})</span>
                         <div class="story-actions">
-                            <i class="fas fa-pencil-alt" data-id="{{ $story->id }}"></i>
+                            <a href="{{ route('stories.edit', $story->id) }}">
+                                <i class="fas fa-pencil-alt"></i>
+                            </a>
                             <i class="fas fa-comment-dots"></i>
                             <i class="fas fa-trash-alt" data-id="{{ $story->id }}"></i>
                         </div>

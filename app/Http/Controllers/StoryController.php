@@ -79,22 +79,22 @@ class StoryController extends Controller
     {
         $story = Story::findOrFail($id);
 
-        $request->validate([
-            'title' => 'required|string',
-            'description' => 'required|string',
-            'content' => 'required|string',
-            'category_id' => 'required|exists:categories,id',
-        ]);
+        $story->title = $request->title;
+        $story->description = $request->description;
+        $story->category_id = $request->category_id;
+        $story->content = $request->content;
+        $story->status = $request->status;
 
-        $story->update([
-            'title' => $request->title,
-            'description' => $request->description,
-            'content' => $request->content,
-            'category_id' => $request->category_id,
-            'status' => $request->status ?? 'drafts',
-        ]);
+        if ($request->hasFile('cover')) {
+            $cover = $request->file('cover');
+            $coverName = time() . '_' . $cover->getClientOriginalName();
+            $cover->storeAs('public/covers', $coverName);
+            $story->cover = $coverName;
+        }
 
-        return back()->with('success', 'Story updated!');
+        $story->save();
+
+        return redirect()->route('profile.index')->with('success', 'Story updated successfully!');
     }
 
     public function destroy($id)

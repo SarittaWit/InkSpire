@@ -29,10 +29,11 @@ Route::get('/profile', function () {
 
 
 // Route::get('/', [StoryController::class, 'index'])->name('home');
-Route::get('/', [HomeController::class, 'index']);
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 
 Route::resource('stories', StoryController::class)->except(['index']);
+Route::get('/stories/{id}/edit', [StoryController::class, 'edit'])->name('stories.edit');
 
 Route::get('/trending', [EvaluationController::class, 'index'])->name('stories.trending');
 Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
