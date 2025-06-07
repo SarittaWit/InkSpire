@@ -37,6 +37,7 @@ Route::get('/stories/{id}/edit', [StoryController::class, 'edit'])->name('storie
 Route::delete('/stories/{id}', [StoryController::class, 'destroy'])->name('stories.destroy');
 
 Route::get('/stories/{id}/comments', [StoryController::class, 'comments']);
+Route::get('/stories/{id}', [StoryController::class, 'show'])->name('stories.show');
 
 Route::get('/trending', [EvaluationController::class, 'index'])->name('stories.trending');
 Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');

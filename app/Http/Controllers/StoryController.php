@@ -30,8 +30,16 @@ class StoryController extends Controller
 
     public function show($id)
     {
-        $story = Story::with('author', 'category', 'comments.user')->findOrFail($id);
-        return view('stories.show', compact('story'));
+        $story = Story::with('user', 'category')->findOrFail($id);
+
+        $suggestedStories = Story::where('id', '!=', $id)
+                                ->where('category_id', $story->category_id)
+                                ->where('status', 'public')
+                                ->latest()
+                                ->take(4)
+                                ->get();
+
+        return view('stories.show', compact('story', 'suggestedStories'));
     }
 
     public function create()
