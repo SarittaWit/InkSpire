@@ -84,5 +84,34 @@
                     });
                 }
             });
-        </script>
 
+
+            document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('.fa-trash-alt').forEach(icon => {
+                    icon.addEventListener('click', function () {
+                        const storyId = this.getAttribute('data-id');
+                        if (confirm('هل أنت متأكد أنك تريد حذف هذه القصة؟')) {
+                            const form = document.createElement('form');
+                            form.method = 'POST';
+                            form.action = "{{ url('/stories') }}/" + storyId;
+
+                            const csrf = document.createElement('input');
+                            csrf.type = 'hidden';
+                            csrf.name = '_token';
+                            csrf.value = '{{ csrf_token() }}';
+
+                            const method = document.createElement('input');
+                            method.type = 'hidden';
+                            method.name = '_method';
+                            method.value = 'DELETE';
+
+                            form.appendChild(csrf);
+                            form.appendChild(method);
+
+                            document.body.appendChild(form);
+                            form.submit();
+                        }
+                    });
+                });
+            });
+        </script>

@@ -100,7 +100,14 @@ class StoryController extends Controller
     public function destroy($id)
     {
         $story = Story::findOrFail($id);
+        
+        if ($story->user_id !== auth()->id()) {
+            abort(403, 'Unauthorized');
+        }
+    
         $story->delete();
-        return redirect()->route('stories.index')->with('success', 'Story deleted!');
+    
+        return redirect()->route('profile.edit')->with('success', 'Story deleted successfully.');
     }
+
 }
