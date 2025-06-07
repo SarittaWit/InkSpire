@@ -130,5 +130,21 @@ class StoryController extends Controller
 
         return response()->json($comments);
     }
+    public function favourite(Story $story)
+    {
+        $user = auth()->user();
+
+        // تحقق إذا القصة محفوظة من قبل
+        if ($user->favorites()->where('story_id', $story->id)->exists()) {
+            // ممكن تحذف الحفظ (unfavourite) أو ترجع رسالة
+            $user->favorites()->detach($story->id);
+            return response()->json(['message' => 'Story removed from favourites']);
+        }
+
+        // حفظ القصة
+        $user->favorites()->attach($story->id);
+        return response()->json(['message' => 'Story added to favourites']);
+    }
+
 
 }

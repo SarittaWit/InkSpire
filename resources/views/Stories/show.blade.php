@@ -38,9 +38,9 @@
                                 <span class="stat-value">{{ $userRating ?? 'N/A' }}/10</span>
                                 <span class="stat-label">Your rating</span>
                             </div>
-                            <div class="stat-box">
+                            <div class="stat-box" id="favouriteBox" style="cursor: pointer;">
                                 <i class="fas fa-bookmark"></i>
-                                <span class="stat-value">{{ $story->saved_count ?? 0 }}</span>
+                                <span class="stat-value" id="favouriteCount">{{ $story->saved_count ?? 0 }}</span>
                                 <span class="stat-label">Saved</span>
                             </div>
                             <div class="stat-box">
@@ -122,7 +122,7 @@
             });
         });
 
-        
+
         document.addEventListener('DOMContentLoaded', () => {
             // كود التبويبات هنا ...
 
@@ -154,6 +154,35 @@
                 }
             });
         });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // كود آخر ...
+                
+            const favouriteBox = document.getElementById('favouriteBox');
+            const favouriteCount = document.getElementById('favouriteCount');
+                
+            favouriteBox.addEventListener('click', () => {
+                fetch("{{ route('stories.favourite', $story->id) }}", {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    alert(data.message);
+                    // هنا يمكنك تحديث عدد الحفظ، مثلاً زيادة أو نقصان حسب الحالة
+                    // لو كنت تتابع حالة الحفظ (مثلاً أيقونة تغير لونها) يمكنك تحديثها هنا أيضاً
+                    // مثال: تحديث عدد الحفظ بشكل بسيط (أو الأفضل استدعاء API لإعادة العدد)
+                    location.reload(); // أبسط طريقة لتحديث العدد
+                })
+                .catch(() => alert('Failed to update favourite'));
+            });
+        });
+
 
     </script>
 @endsection

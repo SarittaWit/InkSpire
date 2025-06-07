@@ -13,8 +13,9 @@ class HomeController extends Controller
         $stories = Story::where('status', 'public')->latest()->get();
 
         $favoriteStories = auth()->check()
-            ? auth()->user()->favorites()->with('story')->get()->pluck('story')
+            ? auth()->user()->favorites
             : collect();
+
 
         $recentUsers = User::latest()->take(5)->get();
 

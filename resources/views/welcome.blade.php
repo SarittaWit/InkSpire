@@ -9,10 +9,11 @@
                 <h2>Your Reading</h2>
                 <div class="card-grid">
                     @forelse ($favoriteStories as $story)
-                        <a href="{{ route('stories.show', $story->id) }}">
+                        <a href="{{ route('stories.show', $story->id) }}" style="text-decoration: none">
                             <div class="card">
-                                    <div class="card-image" style="background-image: url('{{ $story->cover_image ?? 'default.jpg' }}')"></div>
-                                    <p class="card-title">{{ $story->title }}</p>
+                                <div class="card-image"
+                                    style="background-image: url('{{ $story->cover ? asset('storage/' . $story->cover) : asset('images/default-cover.jpg') }}')"></div>
+                                <p class="card-title">{{ $story->title }}</p>
                             </div>
                         </a>
                     @empty
@@ -26,8 +27,10 @@
                     @forelse ($stories as $story)
                         <a href="{{ route('stories.show', $story->id) }}" style="text-decoration: none">
                             <div class="card">
-                                    <div class="card-image" style="background-image: url('{{ $story->cover ? asset('storage/' . $story->cover) : asset('images/default-cover.jpg') }}')"></div>
-                                    <p class="card-title">{{ $story->title }}</p>
+                                <div class="card-image"
+                                    style="background-image: url('{{ $story->cover ? asset('storage/' . $story->cover) : asset('images/default-cover.jpg') }}')">
+                                </div>
+                                <p class="card-title">{{ $story->title }}</p>
                             </div>
                         </a>
                     @empty
@@ -41,9 +44,11 @@
                 <h3>Suggestions for you</h3>
                 @forelse ($recentUsers as $user)
                     <div class="suggestion-item">
-                        <div class="user-avatar" style="background-image: url('{{ $user?->avatar ? asset('storage/avatars/' . $user->avatar) : asset('images/default-avatar.jpg') }}')"></div>
+                        <div class="user-avatar"
+                            style="background-image: url('{{ $user?->avatar ? asset('storage/avatars/' . $user->avatar) : asset('images/default-avatar.jpg') }}')">
+                        </div>
                         <div class="user-info">
-                            <p class="username" style="font-family: 'Italianno', cursive;">{{'@'.$user->username }}</p>
+                            <p class="username" style="font-family: 'Italianno', cursive;">{{ '@' . $user->username }}</p>
                         </div>
                     </div>
                 @empty

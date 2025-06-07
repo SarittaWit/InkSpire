@@ -38,6 +38,9 @@ Route::delete('/stories/{id}', [StoryController::class, 'destroy'])->name('stori
 
 Route::get('/stories/{id}/comments', [StoryController::class, 'comments']);
 Route::get('/stories/{id}', [StoryController::class, 'show'])->name('stories.show');
+Route::post('/stories/{story}/favourite', [StoryController::class, 'favourite'])
+    ->middleware('auth')
+    ->name('stories.favourite');
 
 Route::get('/trending', [EvaluationController::class, 'index'])->name('stories.trending');
 Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
