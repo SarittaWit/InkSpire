@@ -88,6 +88,14 @@
                 </section>
             </div>
         </div>
+        <!-- Modal Overlay -->
+        <div id="storyContentModal" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <h1 id="modalTitle"></h1>
+                <div id="modalContent"></div>
+            </div>
+        </div>
     </main>
 @endsection
 
@@ -113,5 +121,39 @@
                 });
             });
         });
+
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // كود التبويبات هنا ...
+
+            // التعامل مع الضغط على صورة الغلاف
+            const coverImage = document.querySelector('.story-cover-image');
+            const modal = document.getElementById('storyContentModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            const modalCloseBtn = modal.querySelector('.modal-close');
+
+            coverImage.addEventListener('click', () => {
+                modalTitle.textContent = @json($story->title);
+                modalContent.innerHTML = @json($story->content);
+                modal.style.display = 'flex';
+                // تعطيل تمرير الصفحة الأساسية تحت المودال
+                document.body.style.overflow = 'hidden';
+            });
+
+            modalCloseBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+
+            // اغلاق المودال بالضغط خارج المحتوى
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
     </script>
 @endsection
