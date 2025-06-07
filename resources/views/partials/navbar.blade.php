@@ -21,20 +21,29 @@
         <div class="sidebar-header">
             <i class="fas fa-times close-btn" id="closeBtn"></i>
         </div>
+    
         <div class="profile">
             @php
                 $user = auth()->user();
             @endphp
             <div class="avatar" style="background-image: url('{{ $user?->avatar ? asset('storage/avatars/' . $user->avatar) : asset('images/default-avatar.jpg') }}')"></div>
-            <p class="username" style="font-family: 'Playfair Display', serif;">{{$user->username }}</p>
+            <p class="username" style="font-family: 'Playfair Display', serif;">{{ $user->username }}</p>
         </div>
+    
         <ul class="menu-items">
-            <a href="{{url('/')}}"><li><i class="fas fa-home"></i> Home</li></a>
-            <a href="{{url('/profile')}}"><li><i class="fas fa-user"></i> Profile</li></a>
-            <li><i class="fas fa-file-alt"></i> privacy policy</li>
+            <a href="{{ url('/') }}"><li><i class="fas fa-home"></i> Home</li></a>
+            <a href="{{ url('/profile') }}"><li><i class="fas fa-user"></i> Profile</li></a>
+            <li><i class="fas fa-file-alt"></i> Privacy Policy</li>
             <li><i class="fas fa-cog"></i> Settings</li>
+        
+            {{-- زر الخروج --}}
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" style="all: unset; cursor: pointer; width: 100%;">
+                    <li><i class="fas fa-sign-out-alt"></i> Logout</li>
+                </button>
+            </form>
         </ul>
-
     </div>
     @section('scripts')
         <script>

@@ -59,7 +59,9 @@
                 {{-- Story content --}}
                 <section class="part-creation-section">
                     <div class="writing-area">
-                        <textarea name="content" placeholder="Tap here to start writing your story" required>{{ old('content') }}</textarea>
+                        <pre>
+                            <textarea name="content" placeholder="Tap here to start writing your story" required>{{ old('content') }}</textarea>
+                        </pre>
                     </div>
                 </section>
             </form>

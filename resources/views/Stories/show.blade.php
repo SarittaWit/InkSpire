@@ -64,11 +64,11 @@
                         <p>{!! $story->description !!}</p>
                         <div class="story-meta-data">
                             <div class="meta-item">
-                                <span class="meta-label">Date publication</span>
+                                <span class="meta-label">Start date</span>
                                 <span class="meta-value">{{ $story->created_at->format('Y-m-d') }}</span>
                             </div>
                             <div class="meta-item">
-                                <span class="meta-label">Date Fin</span>
+                                <span class="meta-label">End Date</span>
                                 <span class="meta-value">{{ $story->updated_at->format('Y-m-d') }}</span>
                             </div>
                             <div class="meta-item">
