@@ -44,10 +44,12 @@
                 <div id="my-stories" class="tab-pane active">
                     <div class="card-grid">
                         @forelse($publicStories as $story)
-                            <div class="card">
-                                <div class="card-image" style="background-image: url('{{ $story->cover ? asset('storage/' . $story->cover) : asset('images/default-cover.jpg') }}')"></div>
-                                <p class="card-title">{{ $story->title }}</p>
-                            </div>
+                            <a href="{{ route('stories.show', $story->id) }}" style="text-decoration: none">
+                                <div class="card">
+                                    <div class="card-image" style="background-image: url('{{ $story->cover ? asset('storage/' . $story->cover) : asset('images/default-cover.jpg') }}')"></div>
+                                    <p class="card-title">{{ $story->title }}</p>
+                                </div>
+                            </a>
                         @empty
                             <p style="padding: 1rem;">No stories found.</p>
                         @endforelse
