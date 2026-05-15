@@ -12,7 +12,7 @@
         <div class="welcome-panel">
             <h1>Welcome Back!</h1>
             <p>To keep connected with us please login with your personal info</p>
-            <button class="sign-in-btn">SIGN IN</button>
+            <button class="sign-in-btn"><a href="{{route('Auth.login')}}" style="text-decoration: none;">SIGN IN</a></button>
         </div>
         <div class="signup-panel">
             <h2>Create Account</h2>

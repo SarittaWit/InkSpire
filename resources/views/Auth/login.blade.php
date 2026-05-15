@@ -34,7 +34,7 @@
         <div class="hello-friend-panel">
             <h1>Hello, Friend!</h1>
             <p>Enter your personal details and start journey with us</p>
-            <button class="sign-up-btn"><a href="{{route('Auth.register')}}">SIGN UP</a></button>
+            <button class="sign-up-btn"><a href="{{route('Auth.register')}}" style="text-decoration: none">SIGN UP</a></button>
         </div>
     </div>
 </body>
